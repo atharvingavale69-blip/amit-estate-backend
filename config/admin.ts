@@ -1,6 +1,8 @@
 import type { Core } from '@strapi/strapi';
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => ({
+  // Yeh line infinite loading loop ko fix karegi
+  url: env('PUBLIC_URL', '/admin'), 
   auth: {
     secret: env('ADMIN_JWT_SECRET'),
   },
